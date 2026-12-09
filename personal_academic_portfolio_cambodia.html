@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="km" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Portfolio | ប្រវត្តិរូបសង្ខេប</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Moul (សម្រាប់ក្បាលទំព័រផ្លូវការ), Kantumruy Pro (សម្រាប់អក្សរខ្មែរទំនើប), Plus Jakarta Sans (សម្រាប់អក្សរអង់គ្លេស) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Moul&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        moul: ['"Moul"', 'serif'],
+                        khmer: ['"Kantumruy Pro"', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', '"Kantumruy Pro"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#040914',
+                            900: '#081226',
+                            800: '#0f2042',
+                            700: '#173163',
+                        },
+                        gold: {
+                            300: '#fde047',
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Base Styles & Khmer Typography Rendering */
+        body {
+            background-color: #040914;
+            color: #f8fafc;
+            font-family: 'Kantumruy Pro', 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .font-moul-title {
+            font-family: 'Moul', serif;
+            line-height: 1.75;
+        }
+
+        /* Animated Background Mesh */
+        .bg-royal-mesh {
+            background-image: 
+                radial-gradient(at 15% 15%, rgba(234, 179, 8, 0.12) 0px, transparent 50%),
+                radial-gradient(at 85% 20%, rgba(56, 189, 248, 0.12) 0px, transparent 50%),
+                radial-gradient(at 50% 85%, rgba(30, 58, 138, 0.25) 0px, transparent 60%);
+        }
+
+        /* Profile Glow Ring */
+        @keyframes spin-slow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .profile-ring {
+            background: conic-gradient(from 0deg, #eab308, #38bdf8, #facc15, #0284c7, #eab308);
+            animation: spin-slow 8s linear infinite;
+        }
+
+        /* Pulse Glow Button */
+        @keyframes pulse-gold {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.6); }
+            50% { box-shadow: 0 0 25px 8px rgba(234, 179, 8, 0.25); }
+        }
+        .btn-click-here {
+            animation: pulse-gold 2.5s infinite;
+        }
+
+        /* Flying Logo Transition Classes */
+        .flying-logo {
+            position: fixed;
+            z-index: 60;
+            pointer-events: none;
+            transition: all 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-origin: center center;
+        }
+
+        /* Motto Reveal Animation */
+        @keyframes slideDownFade {
+            0% {
+                opacity: 0;
+                transform: translateY(-22px) scale(0.95);
+                filter: blur(4px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+        .animate-motto-line {
+            animation: slideDownFade 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(15, 32, 66, 0.45);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card:hover {
+            border-color: rgba(234, 179, 8, 0.35);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #040914;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e3a8a;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #eab308;
+        }
+    </style>
+</head>
+<body class="bg-royal-mesh min-h-screen selection:bg-gold-500 selection:text-navy-950">
+
+    <!-- ===================================================================== -->
+    <!-- 1. LANDING / SPLASH SCREEN (ផ្ទាំងដំបូងពេលបើកចូលវេបសាយ)             -->
+    <!-- ===================================================================== -->
+    <section id="splash-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/95 backdrop-blur-xl transition-all duration-700">
+        <!-- Decorative Background Orbs -->
+        <div class="absolute top-1/4 left-1/4 w-72 h-72 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div id="splash-card" class="relative max-w-md w-full glass-card rounded-3xl p-8 sm:p-10 text-center shadow-2xl border border-white/10 transform transition-all duration-700">
+            <!-- Top Badge -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-medium mb-6">
+                <span class="w-2 h-2 rounded-full bg-gold-400 animate-ping"></span>
+                <span>សូមស្វាគមន៍មកកាន់ Portfolio របស់ខ្ញុំ</span>
+            </div>
+
+            <!-- Profile Picture Container -->
+            <div class="relative w-36 h-36 sm:w-40 sm:h-40 mx-auto mb-6 group">
+                <!-- Spinning Gradient Border -->
+                <div class="absolute -inset-1.5 rounded-full profile-ring opacity-90 blur-[1px]"></div>
+                
+                <!-- REPLACE PROFILE PHOTO HERE: ផ្លាស់ប្តូរ Link រូបភាព Profile របស់អ្នកនៅត្រង់ src="..." -->
+                <div class="relative w-full h-full rounded-full overflow-hidden bg-navy-900 border-4 border-navy-950 shadow-xl">
+                    <img id="splash-profile-img" 
+                         src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=500&q=80" 
+                         onerror="this.src='https://placehold.co/400x400/0f2042/facc15?text=Profile+Photo'"
+                         alt="Profile Picture" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                </div>
+
+                <!-- Quick Photo Upload Preview Button (Optional convenience for testing your own photo) -->
+                <label for="profile-upload" title="សាកល្បងប្តូររូបភាព Profile" class="absolute bottom-1 right-1 w-9 h-9 rounded-full bg-navy-800 hover:bg-gold-500 text-white hover:text-navy-950 border border-white/20 flex items-center justify-center cursor-pointer shadow-lg transition-colors">
+                    <i class="fa-solid fa-camera text-xs"></i>
+                    <input type="file" id="profile-upload" accept="image/*" class="hidden">
+                </label>
+            </div>
+
+            <!-- Name & Major -->
+            <h1 class="text-2xl sm:text-3xl font-bold text-white mb-1 tracking-tight">
+                សុខ វិបុល <span class="text-gold-400 font-sans text-xl sm:text-2xl block sm:inline">(Sok Vibol)</span>
+            </h1>
+            <p class="text-sky-300 font-medium text-sm sm:text-base mb-2">
+                និស្សិតផ្នែកវិទ្យាសាស្ត្រកុំព្យូទ័រ | Web Developer
+            </p>
+            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-8">
+                ចុចប៊ូតុងខាងក្រោមដើម្បីចូលទៅទស្សនាព័ត៌មានលម្អិត ប្រវត្តិការសិក្សា សមត្ថភាព និងលទ្ធផលសិក្សារបស់ខ្ញុំ។
+            </p>
+
+            <!-- CLICK HERE BUTTON -->
+            <button id="enter-portfolio-btn" class="btn-click-here w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-gold-500 via-gold-400 to-amber-500 hover:from-gold-400 hover:to-yellow-300 text-navy-950 font-bold text-base sm:text-lg shadow-xl transition-all duration-300 transform hover:-translate-y-1 active:scale-95 flex items-center justify-center gap-3 mx-auto cursor-pointer">
+                <span>Click Here</span>
+                <span class="text-xs font-khmer font-semibold bg-navy-950/15 px-2 py-0.5 rounded-lg">ចូលមើលលម្អិត</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. ANIMATION STAGE OVERLAY (សម្រាប់បង្ហាញ Logo ហោះទៅឆ្វេង និង ស្តាំ)   -->
+    <!-- ===================================================================== -->
+    <div id="animation-stage" class="fixed inset-0 z-50 pointer-events-none hidden">
+        <!-- Flying School Logo (ហោះទៅឆ្វេងខាងលើ) -->
+        <div id="flying-school-logo" class="flying-logo opacity-0 flex items-center justify-center">
+            <!-- REPLACE SCHOOL LOGO HERE: អ្នកអាចដាក់ <img src="school-logo.png"> ជំនួស SVG ខាងក្រោមបាន -->
+            <div class="w-full h-full rounded-full bg-gradient-to-br from-navy-800 to-navy-950 border-2 border-gold-400 shadow-[0_0_30px_rgba(250,204,21,0.45)] flex flex-col items-center justify-center p-2 text-center">
+                <i class="fa-solid fa-building-columns text-gold-400 text-2xl sm:text-3xl mb-0.5"></i>
+                <span class="text-[8px] sm:text-[9px] font-bold tracking-wider text-white uppercase leading-none">UNIVERSITY</span>
+            </div>
+        </div>
+
+        <!-- Flying Department Logo (ហោះទៅស្តាំខាងលើ) -->
+        <div id="flying-dept-logo" class="flying-logo opacity-0 flex items-center justify-center">
+            <!-- REPLACE DEPARTMENT LOGO HERE: អ្នកអាចដាក់ <img src="dept-logo.png"> ជំនួស SVG ខាងក្រោមបាន -->
+            <div class="w-full h-full rounded-full bg-gradient-to-br from-navy-800 to-navy-950 border-2 border-sky-400 shadow-[0_0_30px_rgba(56,189,248,0.45)] flex flex-col items-center justify-center p-2 text-center">
+                <i class="fa-solid fa-laptop-code text-sky-400 text-2xl sm:text-3xl mb-0.5"></i>
+                <span class="text-[8px] sm:text-[9px] font-bold tracking-wider text-white uppercase leading-none">IT DEPT</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 3. MAIN PORTFOLIO CONTENT (បង្ហាញបន្ទាប់ពីចុច Click Here)             -->
+    <!-- ===================================================================== -->
+    <div id="main-portfolio" class="opacity-0 pointer-events-none transition-opacity duration-700">
+        
+        <!-- OFFICIAL TOP HEADER (Logo សាលាឆ្វេង | បាវចនាជាតិកណ្តាល | Logo Department ស្តាំ) -->
+        <header class="relative pt-4 pb-3 px-3 sm:px-8 border-b border-white/10 bg-navy-950/80 backdrop-blur-md">
+            <div class="max-w-7xl mx-auto grid grid-cols-12 items-center gap-2">
+                
+                <!-- Top-Left: School Logo Target -->
+                <div class="col-span-3 sm:col-span-3 flex flex-col items-start justify-center">
+                    <div class="flex items-center gap-2.5">
+                        <div id="target-school-logo" class="w-14 h-14 sm:w-20 sm:h-20 rounded-full opacity-0 transition-opacity duration-300 flex-shrink-0">
+                            <!-- REPLACE SCHOOL LOGO HERE -->
+                            <div class="w-full h-full rounded-full bg-gradient-to-br from-navy-800 to-navy-950 border-2 border-gold-400 shadow-lg flex flex-col items-center justify-center p-1.5 text-center">
+                                <i class="fa-solid fa-building-columns text-gold-400 text-lg sm:text-2xl mb-0.5"></i>
+                                <span class="text-[7px] sm:text-[9px] font-bold tracking-wider text-white uppercase leading-none">UNIVERSITY</span>
+                            </div>
+                        </div>
+                        <div class="hidden lg:block text-left">
+                            <p class="text-xs font-bold text-gold-400">សាកលវិទ្យាល័យភូមិន្ទភ្នំពេញ</p>
+                            <p class="text-[11px] text-slate-400">Royal University of Phnom Penh</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top-Center: Kingdom of Cambodia Motto (ព្រះរាជាណាចក្រកម្ពុជា / ជាតិ សាសនា ព្រះមហាក្សត្រ) -->
+                <div class="col-span-6 sm:col-span-6 text-center flex flex-col items-center justify-center min-h-[72px] sm:min-h-[88px]">
+                    <h2 id="motto-line-1" class="opacity-0 font-moul-title text-gold-400 text-xs sm:text-lg md:text-xl lg:text-2xl tracking-wide drop-shadow-[0_2px_10px_rgba(234,179,8,0.3)]">
+                        ព្រះរាជាណាចក្រកម្ពុជា
+                    </h2>
+                    <h3 id="motto-line-2" class="opacity-0 font-moul-title text-white text-[11px] sm:text-base md:text-lg lg:text-xl mt-0.5 sm:mt-1 tracking-wide">
+                        ជាតិ សាសនា ព្រះមហាក្សត្រ
+                    </h3>
+                    <!-- Khmer Kbach Decorative Divider -->
+                    <div id="motto-divider" class="opacity-0 flex items-center justify-center gap-2 mt-1.5 w-32 sm:w-52">
+                        <span class="h-[1.5px] flex-1 bg-gradient-to-r from-transparent to-gold-400"></span>
+                        <i class="fa-solid fa-diamond text-gold-400 text-[8px]"></i>
+                        <i class="fa-solid fa-crown text-gold-400 text-[10px]"></i>
+                        <i class="fa-solid fa-diamond text-gold-400 text-[8px]"></i>
+                        <span class="h-[1.5px] flex-1 bg-gradient-to-l from-transparent to-gold-400"></span>
+                    </div>
+                </div>
+
+                <!-- Top-Right: Department Logo Target -->
+                <div class="col-span-3 sm:col-span-3 flex flex-col items-end justify-center">
+                    <div class="flex items-center gap-2.5">
+                        <div class="hidden lg:block text-right">
+                            <p class="text-xs font-bold text-sky-400">ដេប៉ាតឺម៉ង់ព័ត៌មានវិទ្យា</p>
+                            <p class="text-[11px] text-slate-400">Department of IT Engineering</p>
+                        </div>
+                        <div id="target-dept-logo" class="w-14 h-14 sm:w-20 sm:h-20 rounded-full opacity-0 transition-opacity duration-300 flex-shrink-0">
+                            <!-- REPLACE DEPARTMENT LOGO HERE -->
+                            <div class="w-full h-full rounded-full bg-gradient-to-br from-navy-800 to-navy-950 border-2 border-sky-400 shadow-lg flex flex-col items-center justify-center p-1.5 text-center">
+                                <i class="fa-solid fa-laptop-code text-sky-400 text-lg sm:text-2xl mb-0.5"></i>
+                                <span class="text-[7px] sm:text-[9px] font-bold tracking-wider text-white uppercase leading-none">IT DEPT</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- STICKY NAVIGATION BAR (Home, About, Skills, Academy, Results, Contact) -->
+        <nav id="navbar" class="sticky top-0 z-40 bg-navy-900/90 backdrop-blur-lg border-b border-white/10 shadow-lg">
+            <div class="max-w-7xl mx-auto px-3 sm:px-8 flex items-center justify-between h-14">
+                <!-- Brand Mini -->
+                <a href="#home" class="flex items-center gap-2 text-white font-bold text-sm sm:text-base">
+                    <span class="w-8 h-8 rounded-lg bg-gold-500/20 border border-gold-400/40 flex items-center justify-center text-gold-400">
+                        <i class="fa-solid fa-user-graduate text-xs"></i>
+                    </span>
+                    <span class="hidden sm:inline">វិបុល <span class="text-gold-400">Portfolio</span></span>
+                </a>
+
+                <!-- Navigation Links -->
+                <div class="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar py-1">
+                    <a href="#home" class="nav-link active px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all whitespace-nowrap text-navy-950 bg-gold-400">
+                        Home
+                    </a>
+                    <a href="#about" class="nav-link px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-white/10 transition-all whitespace-nowrap">
+                        About
+                    </a>
+                    <a href="#skills" class="nav-link px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-white/10 transition-all whitespace-nowrap">
+                        Skills
+                    </a>
+                    <a href="#academy" class="nav-link px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-white/10 transition-all whitespace-nowrap">
+                        Academy
+                    </a>
+                    <a href="#results" class="nav-link px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-white/10 transition-all whitespace-nowrap">
+                        Results
+                    </a>
+                    <a href="#contact" class="nav-link px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-white/10 transition-all whitespace-nowrap">
+                        Contact
+                    </a>
+                </div>
+
+                <!-- Replay Intro Animation Button -->
+                <button id="replay-anim-btn" title="មើលចលនា Animation ម្តងទៀត" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-gold-500/20 border border-white/10 hover:border-gold-400/40 text-xs text-slate-300 hover:text-gold-300 transition-all cursor-pointer">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span>Replay Intro</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- MAIN CONTENT BODY -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-20 sm:space-y-28">
+
+            <!-- =============================================================== -->
+            <!-- SECTION 1: HOME (ទំព័រដើម)                                      -->
+            <!-- =============================================================== -->
+            <section id="home" class="scroll-mt-24 pt-2">
+                <div class="glass-card rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+                    <div class="absolute -top-24 -right-24 w-72 h-72 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <!-- Left Text -->
+                        <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs sm:text-sm font-medium">
+                                <i class="fa-solid fa-sparkles text-gold-400"></i>
+                                <span>សូមស្វាគមន៍មកកាន់គេហទំព័រផ្ទាល់ខ្លួន</span>
+                            </div>
+                            
+                            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
+                                សួស្តី! ខ្ញុំបាទឈ្មោះ <br class="hidden sm:inline">
+                                <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 via-amber-300 to-sky-400">
+                                    សុខ វិបុល (Sok Vibol)
+                                </span>
+                            </h1>
+                            
+                            <p class="text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                                ជានិស្សិតឆ្នាំទី៣ ផ្នែកវិស្វកម្មព័ត៌មានវិទ្យា (Information Technology Engineering) ដែលមានចំណង់ចំណូលចិត្តខ្ពស់លើការអភិវឌ្ឍន៍គេហទំព័រ (Web Development), ការរចនា UI/UX និងបច្ចេកវិទ្យាថ្មីៗ។
+                            </p>
+
+                            <!-- Action Buttons -->
+                            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+                                <a href="#contact" class="px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm sm:text-base transition-all shadow-lg flex items-center gap-2">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                    <span>ទំនាក់ទំនងមកខ្ញុំ</span>
+                                </a>
+                                <a href="#results" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm sm:text-base transition-all flex items-center gap-2">
+                                    <i class="fa-solid fa-award text-gold-400"></i>
+                                    <span>មើលលទ្ធផលសិក្សា</span>
+                                </a>
+                            </div>
+
+                            <!-- Quick Stats -->
+                            <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-6 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
+                                <div>
+                                    <p class="text-2xl sm:text-3xl font-extrabold text-gold-400">3.85</p>
+                                    <p class="text-xs text-slate-400">ពិន្ទុមធ្យម (GPA)</p>
+                                </div>
+                                <div>
+                                    <p class="text-2xl sm:text-3xl font-extrabold text-sky-400">12+</p>
+                                    <p class="text-xs text-slate-400">គម្រោងសិក្សា (Projects)</p>
+                                </div>
+                                <div>
+                                    <p class="text-2xl sm:text-3xl font-extrabold text-emerald-400">ឆ្នាំទី៣</p>
+                                    <p class="text-xs text-slate-400">កម្រិតបរិញ្ញាបត្រ</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Hero Image -->
+                        <div class="lg:col-span-5 flex justify-center">
+                            <div class="relative w-60 h-60 sm:w-72 sm:h-72">
+                                <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-gold-500 to-sky-500 opacity-30 blur-xl"></div>
+                                <img id="hero-profile-img"
+                                     src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=600&q=80"
+                                     onerror="this.src='https://placehold.co/500x500/0f2042/facc15?text=Student+Photo'"
+                                     alt="Student Portrait"
+                                     class="relative w-full h-full object-cover rounded-3xl border-2 border-gold-400/50 shadow-2xl">
+                                
+                                <!-- Floating Badge -->
+                                <div class="absolute -bottom-4 -left-4 glass-card px-4 py-2.5 rounded-2xl border border-gold-400/30 shadow-xl flex items-center gap-2.5">
+                                    <div class="w-9 h-9 rounded-xl bg-gold-500/20 flex items-center justify-center text-gold-400">
+                                        <i class="fa-solid fa-code"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-bold text-white">Frontend & Web</p>
+                                        <p class="text-[11px] text-slate-400">HTML • CSS • JS</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- SECTION 2: ABOUT (អំពីខ្ញុំ)                                     -->
+            <!-- =============================================================== -->
+            <section id="about" class="scroll-mt-24">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-gold-400 text-xs sm:text-sm font-bold uppercase tracking-widest">About Me</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">ព័ត៌មានផ្ទាល់ខ្លួនសង្ខេប</h2>
+                    <div class="w-16 h-1 bg-gradient-to-r from-gold-400 to-sky-400 mx-auto mt-3 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Bio Story -->
+                    <div class="lg:col-span-6 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-gold-400 mb-4 flex items-center gap-2">
+                                <i class="fa-solid fa-user-pen"></i>
+                                <span>ប្រវត្តិរូប និងគោលបំណង</span>
+                            </h3>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
+                                ខ្ញុំបាទឈ្មោះ <strong>សុខ វិបុល</strong> កើតនៅរាជធានីភ្នំពេញ ប្រទេសកម្ពុជា។ បច្ចុប្បន្នខ្ញុំកំពុងសិក្សាថ្នាក់បរិញ្ញាបត្រជំនាញវិទ្យាសាស្ត្រកុំព្យូទ័រ នៅដេប៉ាតឺម៉ង់ព័ត៌មានវិទ្យា។
+                            </p>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                                គោលបំណងរបស់ខ្ញុំគឺចង់ក្លាយជាអ្នកអភិវឌ្ឍន៍កម្មវិធី (Full-Stack Developer) ដែលមានសមត្ថភាពខ្ពស់ ដើម្បីចូលរួមចំណែកអភិវឌ្ឍវិស័យបច្ចេកវិទ្យាឌីជីថលនៅកម្ពុជាឱ្យកាន់តែរីកចម្រើន។
+                            </p>
+                        </div>
+
+                        <div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-lg bg-navy-800 text-sky-300 text-xs font-medium">#ស្រឡាញ់ការសរសេរកូដ</span>
+                            <span class="px-3 py-1 rounded-lg bg-navy-800 text-gold-300 text-xs font-medium">#ការងារជាក្រុម</span>
+                            <span class="px-3 py-1 rounded-lg bg-navy-800 text-emerald-300 text-xs font-medium">#រៀនសូត្រអ្វីដែលថ្មី</span>
+                        </div>
+                    </div>
+
+                    <!-- Personal Info Grid -->
+                    <div class="lg:col-span-6 glass-card rounded-3xl p-6 sm:p-8">
+                        <h3 class="text-xl font-bold text-sky-400 mb-5 flex items-center gap-2">
+                            <i class="fa-solid fa-id-card"></i>
+                            <span>ព័ត៌មានលម្អិត (Personal Details)</span>
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                            <div class="p-3.5 rounded-2xl bg-navy-900/70 border border-white/5">
+                                <p class="text-slate-400 text-xs">គោត្តនាម និងនាម</p>
+                                <p class="text-white font-semibold mt-0.5">សុខ វិបុល (Sok Vibol)</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-navy-900/70 border border-white/5">
+                                <p class="text-slate-400 text-xs">ថ្ងៃខែឆ្នាំកំណើត</p>
+                                <p class="text-white font-semibold mt-0.5">១៥ ឧសភា ២០០៤</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-navy-900/70 border border-white/5">
+                                <p class="text-slate-400 text-xs">ជំនាញសិក្សា (Major)</p>
+                                <p class="text-white font-semibold mt-0.5">វិទ្យាសាស្ត្រកុំព្យូទ័រ (IT)</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-navy-900/70 border border-white/5">
+                                <p class="text-slate-400 text-xs">គ្រឹះស្ថានសិក្សា</p>
+                                <p class="text-white font-semibold mt-0.5">សាកលវិទ្យាល័យភូមិន្ទភ្នំពេញ</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-navy-900/70 border border-white/5">
+                                <p class="text-slate-400 text-xs">អាសយដ្ឋានបច្ចុប្បន្ន</p>
+                                <p class="text-white font-semibold mt-0.5">រាជធានីភ្នំពេញ, កម្ពុជា</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-navy-900/70 border border-white/5">
+                                <p class="text-slate-400 text-xs">ភាសា (Languages)</p>
+                                <p class="text-white font-semibold mt-0.5">ខ្មែរ (ដើម), អង់គ្លេស (ល្អ)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- SECTION 3: SKILLS (ជំនាញ និងសមត្ថភាព)                          -->
+            <!-- =============================================================== -->
+            <section id="skills" class="scroll-mt-24">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-gold-400 text-xs sm:text-sm font-bold uppercase tracking-widest">My Skills</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">ជំនាញបច្ចេកទេស និងសមត្ថភាព</h2>
+                    <div class="w-16 h-1 bg-gradient-to-r from-gold-400 to-sky-400 mx-auto mt-3 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Technical Skills -->
+                    <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+                        <h3 class="text-lg font-bold text-gold-400 flex items-center gap-2">
+                            <i class="fa-solid fa-laptop-code"></i>
+                            <span>ជំនាញសរសេរកម្មវិធី (Technical Skills)</span>
+                        </h3>
+
+                        <!-- Skill Item -->
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-1.5">
+                                <span class="text-white flex items-center gap-2"><i class="fa-brands fa-html5 text-orange-500"></i> HTML5 & CSS3 / Tailwind</span>
+                                <span class="text-gold-400">92%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-navy-950 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-gold-500 to-amber-400 rounded-full" style="width: 92%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-1.5">
+                                <span class="text-white flex items-center gap-2"><i class="fa-brands fa-js text-yellow-400"></i> JavaScript (ES6+)</span>
+                                <span class="text-gold-400">85%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-navy-950 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-gold-500 to-amber-400 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-1.5">
+                                <span class="text-white flex items-center gap-2"><i class="fa-solid fa-database text-sky-400"></i> PHP & MySQL Database</span>
+                                <span class="text-sky-400">80%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-navy-950 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-sky-500 to-cyan-400 rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-1.5">
+                                <span class="text-white flex items-center gap-2"><i class="fa-brands fa-python text-emerald-400"></i> Python / C++ Programming</span>
+                                <span class="text-sky-400">78%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-navy-950 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-sky-500 to-cyan-400 rounded-full" style="width: 78%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tools & Soft Skills -->
+                    <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-sky-400 mb-5 flex items-center gap-2">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                <span>កម្មវិធីជំនួយ និងជំនាញទន់ (Tools & Soft Skills)</span>
+                            </h3>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                                <div class="p-3.5 rounded-2xl bg-navy-900/80 border border-white/5 text-center hover:border-gold-400/40 transition-all">
+                                    <i class="fa-brands fa-git-alt text-2xl text-orange-400 mb-1.5"></i>
+                                    <p class="text-xs font-semibold text-white">Git & GitHub</p>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-navy-900/80 border border-white/5 text-center hover:border-gold-400/40 transition-all">
+                                    <i class="fa-brands fa-figma text-2xl text-pink-400 mb-1.5"></i>
+                                    <p class="text-xs font-semibold text-white">Figma UI/UX</p>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-navy-900/80 border border-white/5 text-center hover:border-gold-400/40 transition-all">
+                                    <i class="fa-solid fa-file-word text-2xl text-blue-400 mb-1.5"></i>
+                                    <p class="text-xs font-semibold text-white">MS Office</p>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-navy-900/80 border border-white/5 text-center hover:border-gold-400/40 transition-all">
+                                    <i class="fa-solid fa-people-group text-2xl text-emerald-400 mb-1.5"></i>
+                                    <p class="text-xs font-semibold text-white">Teamwork</p>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-navy-900/80 border border-white/5 text-center hover:border-gold-400/40 transition-all">
+                                    <i class="fa-solid fa-lightbulb text-2xl text-yellow-400 mb-1.5"></i>
+                                    <p class="text-xs font-semibold text-white">Problem Solving</p>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-navy-900/80 border border-white/5 text-center hover:border-gold-400/40 transition-all">
+                                    <i class="fa-solid fa-clock text-2xl text-purple-400 mb-1.5"></i>
+                                    <p class="text-xs font-semibold text-white">Time Management</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- SECTION 4: ACADEMY (ប្រវត្តិការសិក្សា)                          -->
+            <!-- =============================================================== -->
+            <section id="academy" class="scroll-mt-24">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-gold-400 text-xs sm:text-sm font-bold uppercase tracking-widest">Academic Journey</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">ប្រវត្តិការសិក្សា (Academy)</h2>
+                    <div class="w-16 h-1 bg-gradient-to-r from-gold-400 to-sky-400 mx-auto mt-3 rounded-full"></div>
+                </div>
+
+                <div class="max-w-3xl mx-auto space-y-6 relative before:absolute before:inset-y-0 before:left-5 sm:before:left-6 before:w-0.5 before:bg-gradient-to-b before:from-gold-400 before:via-sky-400 before:to-transparent">
+                    
+                    <!-- Timeline Item 1 -->
+                    <div class="relative pl-14 sm:pl-16">
+                        <div class="absolute left-2.5 sm:left-3.5 top-2 w-5 h-5 rounded-full bg-gold-400 border-4 border-navy-950 shadow-[0_0_15px_rgba(250,204,21,0.7)]"></div>
+                        <div class="glass-card rounded-2xl p-5 sm:p-6">
+                            <span class="inline-block px-3 py-1 rounded-full bg-gold-500/15 text-gold-400 text-xs font-bold mb-2">២០២៣ - បច្ចុប្បន្ន</span>
+                            <h3 class="text-lg sm:text-xl font-bold text-white">បរិញ្ញាបត្រវិទ្យាសាស្ត្រកុំព្យូទ័រ (Bachelor of Computer Science)</h3>
+                            <p class="text-sky-400 text-sm font-medium mt-0.5">សាកលវិទ្យាល័យភូមិន្ទភ្នំពេញ • ដេប៉ាតឺម៉ង់ព័ត៌មានវិទ្យា</p>
+                            <p class="text-slate-300 text-sm mt-2.5 leading-relaxed">
+                                កំពុងសិក្សាឆ្នាំទី៣ ផ្តោតសំខាន់លើ Web Engineering, Database Management Systems, Data Structures & Algorithms និង Software Development។
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 2 -->
+                    <div class="relative pl-14 sm:pl-16">
+                        <div class="absolute left-2.5 sm:left-3.5 top-2 w-5 h-5 rounded-full bg-sky-400 border-4 border-navy-950"></div>
+                        <div class="glass-card rounded-2xl p-5 sm:p-6">
+                            <span class="inline-block px-3 py-1 rounded-full bg-sky-500/15 text-sky-400 text-xs font-bold mb-2">២០២០ - ២០២៣</span>
+                            <h3 class="text-lg sm:text-xl font-bold text-white">សញ្ញាបត្រមធ្យមសិក្សាទុតិយភូមិ (បាក់ឌុប)</h3>
+                            <p class="text-sky-400 text-sm font-medium mt-0.5">វិទ្យាល័យ ព្រះស៊ីសុវត្ថិ</p>
+                            <p class="text-slate-300 text-sm mt-2.5 leading-relaxed">
+                                បានបញ្ចប់ការសិក្សាថ្នាក់វិទ្យាសាស្ត្រពិត ដោយទទួលបាននិទ្ទេស <strong>B</strong> ជាមួយពិន្ទុខ្ពស់លើមុខវិជ្ជាគណិតវិទ្យា និងរូបវិទ្យា។
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 3 -->
+                    <div class="relative pl-14 sm:pl-16">
+                        <div class="absolute left-2.5 sm:left-3.5 top-2 w-5 h-5 rounded-full bg-emerald-400 border-4 border-navy-950"></div>
+                        <div class="glass-card rounded-2xl p-5 sm:p-6">
+                            <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold mb-2">២០២៤</span>
+                            <h3 class="text-lg sm:text-xl font-bold text-white">វគ្គបណ្តុះបណ្តាលជំនាញខ្លី Full-Stack Web Development</h3>
+                            <p class="text-sky-400 text-sm font-medium mt-0.5">មជ្ឈមណ្ឌលបណ្តុះបណ្តាលបច្ចេកវិទ្យា</p>
+                            <p class="text-slate-300 text-sm mt-2.5 leading-relaxed">
+                                បានសិក្សា និងអនុវត្តផ្ទាល់លើការបង្កើត Responsive Websites ដោយប្រើ HTML5, CSS3, JavaScript និង RESTful APIs។
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- SECTION 5: RESULTS (លទ្ធផលសិក្សា)                              -->
+            <!-- =============================================================== -->
+            <section id="results" class="scroll-mt-24">
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <span class="text-gold-400 text-xs sm:text-sm font-bold uppercase tracking-widest">Academic Results</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">លទ្ធផលសិក្សា និងពិន្ទុប្រចាំឆមាស</h2>
+                    <div class="w-16 h-1 bg-gradient-to-r from-gold-400 to-sky-400 mx-auto mt-3 rounded-full"></div>
+                </div>
+
+                <!-- Semester Filter Tabs -->
+                <div class="flex flex-wrap justify-center gap-2 mb-6">
+                    <button onclick="filterResults('year1', this)" class="result-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gold-400 text-navy-950 transition-all cursor-pointer">
+                        ឆ្នាំទី១ (Year 1)
+                    </button>
+                    <button onclick="filterResults('year2', this)" class="result-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-800 text-slate-300 hover:text-white transition-all cursor-pointer">
+                        ឆ្នាំទី២ (Year 2)
+                    </button>
+                    <button onclick="filterResults('year3', this)" class="result-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-800 text-slate-300 hover:text-white transition-all cursor-pointer">
+                        ឆ្នាំទី៣ ឆមាសទី១ (Year 3)
+                    </button>
+                </div>
+
+                <!-- Results Table Card -->
+                <div class="glass-card rounded-3xl overflow-hidden border border-white/10">
+                    <div class="p-5 sm:p-6 bg-navy-900/60 border-b border-white/10 flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <h3 id="result-title" class="text-lg font-bold text-white">លទ្ធផលសិក្សា ឆ្នាំទី១ (Foundation Year)</h3>
+                            <p class="text-xs text-slate-400">ដេប៉ាតឺម៉ង់ព័ត៌មានវិទ្យា • ប្រព័ន្ធពិន្ទុស្តង់ដារ</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="px-4 py-2 rounded-2xl bg-gold-500/15 border border-gold-400/30 text-center">
+                                <span class="text-[11px] text-gold-300 block">មធ្យមភាគ GPA</span>
+                                <span id="result-gpa" class="text-lg font-extrabold text-gold-400">3.80 / 4.00</span>
+                            </div>
+                            <div class="px-4 py-2 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 text-center">
+                                <span class="text-[11px] text-emerald-300 block">និទ្ទេសរួម</span>
+                                <span id="result-rank" class="text-lg font-extrabold text-emerald-400">ល្អប្រសើរ (A)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-navy-950/60 text-slate-400 text-xs uppercase border-b border-white/10">
+                                    <th class="py-3.5 px-5">ល.រ</th>
+                                    <th class="py-3.5 px-5">មុខវិជ្ជា (Subject)</th>
+                                    <th class="py-3.5 px-5 text-center">ក្រេឌីត (Credits)</th>
+                                    <th class="py-3.5 px-5 text-center">ពិន្ទុ (Score)</th>
+                                    <th class="py-3.5 px-5 text-center">និទ្ទេស (Grade)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="results-tbody" class="divide-y divide-white/5 text-sm">
+                                <!-- Populated via JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- SECTION 6: CONTACT (ទំនាក់ទំនង)                                 -->
+            <!-- =============================================================== -->
+            <section id="contact" class="scroll-mt-24 pb-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-gold-400 text-xs sm:text-sm font-bold uppercase tracking-widest">Contact Me</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">ទំនាក់ទំនងមកកាន់ខ្ញុំ</h2>
+                    <div class="w-16 h-1 bg-gradient-to-r from-gold-400 to-sky-400 mx-auto mt-3 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Contact Info Cards -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 text-xl flex-shrink-0">
+                                <i class="fa-brands fa-telegram"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400">Telegram</p>
+                                <p class="text-white font-bold">@sokvibol_dev</p>
+                                <p class="text-xs text-sky-400 mt-0.5">ឆ្លើយតបរហ័ស ២៤ម៉ោង</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-400/30 flex items-center justify-center text-gold-400 text-xl flex-shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400">លេខទូរស័ព្ទ (Phone)</p>
+                                <p class="text-white font-bold">+855 12 345 678</p>
+                                <p class="text-xs text-slate-400 mt-0.5">Cellcard / Smart</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 text-xl flex-shrink-0">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400">អ៊ីមែល (Email)</p>
+                                <p class="text-white font-bold">sok.vibol@student.edu.kh</p>
+                                <p class="text-xs text-slate-400 mt-0.5">សម្រាប់ការងារ និងការសិក្សា</p>
+                            </div>
+                        </div>
+
+                        <!-- Social Buttons -->
+                        <div class="glass-card rounded-2xl p-5">
+                            <p class="text-xs text-slate-400 mb-3">បណ្តាញសង្គមផ្សេងទៀត</p>
+                            <div class="flex gap-3">
+                                <a href="https://www.facebook.com/sok.phal.5059/" class="w-10 h-10 rounded-xl bg-navy-800 hover:bg-blue-600 text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                                <a href="https://github.com/psok752-netizen" class="w-10 h-10 rounded-xl bg-navy-800 hover:bg-slate-700 text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-github"></i></a>
+                                <a href="https://www.instagram.com/phalsmos67/" class="w-10 h-10 rounded-xl bg-navy-800 hover:bg-sky-600 text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8">
+                        <h3 class="text-xl font-bold text-white mb-5">ផ្ញើសារមកកាន់ខ្ញុំផ្ទាល់</h3>
+                        <form id="contact-form" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs text-slate-300 mb-1.5">ឈ្មោះរបស់អ្នក</label>
+                                    <input type="text" required placeholder="បញ្ចូលឈ្មោះ..." class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-white/10 focus:border-gold-400 focus:outline-none text-white text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-slate-300 mb-1.5">អ៊ីមែល ឬ Telegram</label>
+                                    <input type="text" required placeholder="example@gmail.com" class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-white/10 focus:border-gold-400 focus:outline-none text-white text-sm">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-300 mb-1.5">ប្រធានបទ (Subject)</label>
+                                <input type="text" required placeholder="សាកសួរព័ត៌មាន / កិច្ចសហការ..." class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-white/10 focus:border-gold-400 focus:outline-none text-white text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-300 mb-1.5">ខ្លឹមសារសារ (Message)</label>
+                                <textarea rows="4" required placeholder="សរសេរសាររបស់អ្នកនៅទីនេះ..." class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-white/10 focus:border-gold-400 focus:outline-none text-white text-sm"></textarea>
+                            </div>
+                            <button type="submit" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-400 hover:to-yellow-400 text-navy-950 font-bold text-sm shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>ផ្ញើសារឥឡូវនេះ</span>
+                            </button>
+
+                            <!-- Feedback Message Box -->
+                            <div id="form-feedback" class="hidden p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>សាររបស់អ្នកត្រូវបានផ្ញើដោយជោគជ័យ! សូមអរគុណ។</span>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="border-t border-white/10 bg-navy-950/90 py-6 px-4 text-center text-xs sm:text-sm text-slate-400">
+            <p>© 2026 រក្សាសិទ្ធិគ្រប់យ៉ាងដោយ <span class="text-gold-400 font-semibold">សុខ វិបុល (Sok Vibol)</span> • Personal Portfolio</p>
+        </footer>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: SEQUENCED ENTRANCE ANIMATION & INTERACTIVITY              -->
+    <!-- ===================================================================== -->
+    <script>
+        // Academic Results Data
+        const academicData = {
+            year1: {
+                title: "លទ្ធផលសិក្សា ឆ្នាំទី១ (Foundation Year)",
+                gpa: "3.80 / 4.00",
+                rank: "ល្អប្រសើរ (A)",
+                subjects: [
+                    { code: "CS101", name: "Introduction to Computer Science", credits: 3, score: 92, grade: "A" },
+                    { code: "CS102", name: "C/C++ Programming Fundamentals", credits: 4, score: 88, grade: "A" },
+                    { code: "MA101", name: "Calculus & Linear Algebra", credits: 3, score: 85, grade: "A" },
+                    { code: "EN101", name: "English for Academic Purposes", credits: 3, score: 84, grade: "B+" },
+                    { code: "KH101", name: "ប្រវត្តិសាស្ត្រ និងវប្បធម៌ខ្មែរ", credits: 2, score: 95, grade: "A" }
+                ]
+            },
+            year2: {
+                title: "លទ្ធផលសិក្សា ឆ្នាំទី២ (Sophomore Year)",
+                gpa: "3.85 / 4.00",
+                rank: "ល្អប្រសើរ (A)",
+                subjects: [
+                    { code: "CS201", name: "Data Structures & Algorithms", credits: 4, score: 90, grade: "A" },
+                    { code: "CS202", name: "Web Design (HTML5, CSS3, JavaScript)", credits: 4, score: 96, grade: "A+" },
+                    { code: "CS203", name: "Database Management Systems (SQL)", credits: 3, score: 87, grade: "A" },
+                    { code: "CS204", name: "Object-Oriented Programming (Java)", credits: 3, score: 86, grade: "A" },
+                    { code: "NT201", name: "Computer Networking Basics", credits: 3, score: 82, grade: "B+" }
+                ]
+            },
+            year3: {
+                title: "លទ្ធផលសិក្សា ឆ្នាំទី៣ ឆមាសទី១ (Junior Year)",
+                gpa: "3.90 / 4.00",
+                rank: "ល្អប្រសើរបំផុត (A+)",
+                subjects: [
+                    { code: "CS301", name: "Full-Stack Web Application Development", credits: 4, score: 95, grade: "A+" },
+                    { code: "CS302", name: "Software Engineering & System Analysis", credits: 3, score: 89, grade: "A" },
+                    { code: "CS303", name: "Mobile App Development", credits: 3, score: 91, grade: "A" },
+                    { code: "CS304", name: "Operating Systems Architecture", credits: 3, score: 85, grade: "A" }
+                ]
+            }
+        };
+
+        // Render Results Table
+        function filterResults(yearKey, btnElement) {
+            const data = academicData[yearKey];
+            if (!data) return;
+
+            // Update active button styling
+            if (btnElement) {
+                document.querySelectorAll('.result-tab').forEach(btn => {
+                    btn.classList.remove('bg-gold-400', 'text-navy-950');
+                    btn.classList.add('bg-navy-800', 'text-slate-300');
+                });
+                btnElement.classList.remove('bg-navy-800', 'text-slate-300');
+                btnElement.classList.add('bg-gold-400', 'text-navy-950');
+            }
+
+            const tbody = document.getElementById('results-tbody');
+            if (yearKey === 'year2' || yearKey === 'year3') {
+                document.getElementById('result-title').textContent = 'Coming Soon...';
+                document.getElementById('result-gpa').textContent = '';
+                document.getElementById('result-rank').textContent = '';
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="py-8 px-5 text-center text-slate-400">Coming Soon...</td>
+                    </tr>
+                `;
+                return;
+            }
+
+            document.getElementById('result-title').textContent = data.title;
+            document.getElementById('result-gpa').textContent = data.gpa;
+            document.getElementById('result-rank').textContent = data.rank;
+
+            tbody.innerHTML = data.subjects.map((sub, index) => `
+                <tr class="hover:bg-white/5 transition-colors">
+                    <td class="py-3.5 px-5 text-slate-400 font-mono">${index + 1}</td>
+                    <td class="py-3.5 px-5 font-medium text-white">
+                        <span class="text-xs text-gold-400 font-mono mr-2">[${sub.code}]</span>${sub.name}
+                    </td>
+                    <td class="py-3.5 px-5 text-center text-slate-300">${sub.credits}</td>
+                    <td class="py-3.5 px-5 text-center font-bold text-sky-300">${sub.score}</td>
+                    <td class="py-3.5 px-5 text-center">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${sub.grade.includes('A') ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-400/30' : 'bg-sky-500/20 text-sky-300'}">
+                            ${sub.grade}
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Helper delay function
+        const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+        // =========================================================================
+        // SEQUENCED ENTRANCE ANIMATION LOGIC (ដំណើរការ Animation តាមលំដាប់)
+        // 1. Logo សាលា លោតចេញកណ្តាល -> រត់ទៅឆ្វេងខាងលើ
+        // 2. Logo Department លោតចេញកណ្តាល -> រត់ទៅស្តាំខាងលើ
+        // 3. អក្សរ "ព្រះរាជាណាចក្រកម្ពុជា" លោតចេញកណ្តាលខាងលើ -> ចុះបន្ទាត់ "ជាតិ សាសនា ព្រះមហាក្សត្រ"
+        // =========================================================================
+        let isAnimating = false;
+
+        async function runEntranceSequence() {
+            if (isAnimating) return;
+            isAnimating = true;
+
+            const stage = document.getElementById('animation-stage');
+            const flyingSchool = document.getElementById('flying-school-logo');
+            const flyingDept = document.getElementById('flying-dept-logo');
+            const targetSchool = document.getElementById('target-school-logo');
+            const targetDept = document.getElementById('target-dept-logo');
+            const motto1 = document.getElementById('motto-line-1');
+            const motto2 = document.getElementById('motto-line-2');
+            const mottoDivider = document.getElementById('motto-divider');
+            const mainPortfolio = document.getElementById('main-portfolio');
+
+            // Reset visibility states
+            targetSchool.style.opacity = '0';
+            targetDept.style.opacity = '0';
+            motto1.classList.remove('animate-motto-line');
+            motto2.classList.remove('animate-motto-line');
+            mottoDivider.classList.remove('animate-motto-line');
+            motto1.style.opacity = '0';
+            motto2.style.opacity = '0';
+            mottoDivider.style.opacity = '0';
+
+            // Reveal Main Portfolio container in background
+            mainPortfolio.classList.remove('opacity-0', 'pointer-events-none');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+
+            stage.classList.remove('hidden');
+
+            // Calculate exact center of screen
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            const startSize = window.innerWidth < 640 ? 110 : 140;
+
+            // --- STEP 1: SCHOOL LOGO POPS IN CENTER & FLIES TO TOP-LEFT ---
+            flyingSchool.style.transition = 'none';
+            flyingSchool.style.width = `${startSize}px`;
+            flyingSchool.style.height = `${startSize}px`;
+            flyingSchool.style.left = `${centerX - startSize / 2}px`;
+            flyingSchool.style.top = `${centerY - startSize / 2}px`;
+            flyingSchool.style.transform = 'scale(0.2)';
+            flyingSchool.style.opacity = '0';
+
+            // Force browser reflow
+            flyingSchool.offsetHeight;
+
+            // Pop into center
+            flyingSchool.style.transition = 'all 0.55s cubic-bezier(0.34, 1.56, 0.64, 1)';
+            flyingSchool.style.transform = 'scale(1.1)';
+            flyingSchool.style.opacity = '1';
+
+            await wait(650);
+
+            // Get exact target coordinates for Top-Left School Logo
+            const schoolRect = targetSchool.getBoundingClientRect();
+            flyingSchool.style.transition = 'all 0.85s cubic-bezier(0.22, 1, 0.36, 1)';
+            flyingSchool.style.width = `${schoolRect.width}px`;
+            flyingSchool.style.height = `${schoolRect.height}px`;
+            flyingSchool.style.left = `${schoolRect.left}px`;
+            flyingSchool.style.top = `${schoolRect.top}px`;
+            flyingSchool.style.transform = 'scale(1)';
+
+            await wait(850);
+            targetSchool.style.opacity = '1';
+            flyingSchool.style.opacity = '0';
+
+            // --- STEP 2: DEPARTMENT LOGO POPS IN CENTER & FLIES TO TOP-RIGHT ---
+            flyingDept.style.transition = 'none';
+            flyingDept.style.width = `${startSize}px`;
+            flyingDept.style.height = `${startSize}px`;
+            flyingDept.style.left = `${centerX - startSize / 2}px`;
+            flyingDept.style.top = `${centerY - startSize / 2}px`;
+            flyingDept.style.transform = 'scale(0.2)';
+            flyingDept.style.opacity = '0';
+
+            flyingDept.offsetHeight;
+
+            // Pop into center
+            flyingDept.style.transition = 'all 0.55s cubic-bezier(0.34, 1.56, 0.64, 1)';
+            flyingDept.style.transform = 'scale(1.1)';
+            flyingDept.style.opacity = '1';
+
+            await wait(650);
+
+            // Get exact target coordinates for Top-Right Department Logo
+            const deptRect = targetDept.getBoundingClientRect();
+            flyingDept.style.transition = 'all 0.85s cubic-bezier(0.22, 1, 0.36, 1)';
+            flyingDept.style.width = `${deptRect.width}px`;
+            flyingDept.style.height = `${deptRect.height}px`;
+            flyingDept.style.left = `${deptRect.left}px`;
+            flyingDept.style.top = `${deptRect.top}px`;
+            flyingDept.style.transform = 'scale(1)';
+
+            await wait(850);
+            targetDept.style.opacity = '1';
+            flyingDept.style.opacity = '0';
+
+            // --- STEP 3: MOTTO LINE 1 ("ព្រះរាជាណាចក្រកម្ពុជា") ---
+            motto1.classList.add('animate-motto-line');
+            await wait(550);
+
+            // --- STEP 4: NEW LINE MOTTO LINE 2 ("ជាតិ សាសនា ព្រះមហាក្សត្រ") ---
+            motto2.classList.add('animate-motto-line');
+            await wait(350);
+            mottoDivider.classList.add('animate-motto-line');
+
+            await wait(600);
+            stage.classList.add('hidden');
+            isAnimating = false;
+        }
+
+        // Event Listeners on DOM Load
+        window.addEventListener('DOMContentLoaded', () => {
+            // Initialize Year 1 results table
+            filterResults('year1');
+
+            const splashScreen = document.getElementById('splash-screen');
+            const splashCard = document.getElementById('splash-card');
+            const enterBtn = document.getElementById('enter-portfolio-btn');
+            const replayBtn = document.getElementById('replay-anim-btn');
+
+            // Click Here Button Handler
+            enterBtn.addEventListener('click', async () => {
+                splashCard.style.transform = 'scale(0.9) translateY(-20px)';
+                splashCard.style.opacity = '0';
+                splashScreen.style.opacity = '0';
+                splashScreen.style.pointerEvents = 'none';
+
+                await wait(450);
+                splashScreen.classList.add('hidden');
+                runEntranceSequence();
+            });
+
+            // Replay Animation Button
+            if (replayBtn) {
+                replayBtn.addEventListener('click', () => {
+                    runEntranceSequence();
+                });
+            }
+
+            // Live Profile Image Preview Uploader
+            const profileUpload = document.getElementById('profile-upload');
+            profileUpload.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        document.getElementById('splash-profile-img').src = event.target.result;
+                        document.getElementById('hero-profile-img').src = event.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // Contact Form Submission Feedback
+            const contactForm = document.getElementById('contact-form');
+            const feedbackBox = document.getElementById('form-feedback');
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                feedbackBox.classList.remove('hidden');
+                contactForm.reset();
+                setTimeout(() => {
+                    feedbackBox.classList.add('hidden');
+                }, 5000);
+            });
+
+            // Active Navigation Highlight on Scroll
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 130;
+                    if (window.scrollY >= sectionTop) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('bg-gold-400', 'text-navy-950');
+                    link.classList.add('text-slate-300');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.remove('text-slate-300');
+                        link.classList.add('bg-gold-400', 'text-navy-950');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
