@@ -47,12 +47,23 @@ export async function onRequestPost(context) {
         if (response.ok) {
             return new Response(JSON.stringify({ success: true }), {
                 status: 200,
-                headers: { 'Content-Type': 'application/json' }
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Cache-Control': 'no-store'
+                }
             });
         } else {
-            return new Response(JSON.stringify({ success: false, message: 'Telegram API Error' }), {
+            const telegramResult = await response.text();
+            return new Response(JSON.stringify({
+                success: false,
+                message: `Telegram API Error (${response.status})`,
+                details: telegramResult
+            }), {
                 status: 500,
-                headers: { 'Content-Type': 'application/json' }
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Cache-Control': 'no-store'
+                }
             });
         }
     } catch (err) {

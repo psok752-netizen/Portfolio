@@ -323,7 +323,7 @@ tailwind.config = {
 
                 try {
                     // ផ្ញើទិន្នន័យទៅ Cloudflare Pages Function
-                    const response = await fetch('/send_telegram', {
+                    const response = await fetch(`/send_telegram?ts=${Date.now()}`, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json'
@@ -331,7 +331,17 @@ tailwind.config = {
                         body: JSON.stringify(payload)
                     });
 
-                    const result = await response.json();
+                    const responseText = await response.text();
+                    let result = {};
+
+                    try {
+                        result = responseText ? JSON.parse(responseText) : {};
+                    } catch {
+                        result = {
+                            success: false,
+                            message: `Server បានតបជា HTTP ${response.status} មិនមែន JSON`
+                        };
+                    }
 
                     if (response.ok && result.success) {
                         feedbackBox.textContent = 'សាររបស់អ្នកត្រូវបានផ្ញើដោយជោគជ័យ! សូមអរគុណ។';
@@ -341,7 +351,7 @@ tailwind.config = {
                         alert('មានបញ្ហាក្នុងការផ្ញើសារ៖ ' + (result.message || 'សូមព្យាយាមម្តងទៀត!'));
                     }
                 } catch (error) {
-                    alert('មិនអាចភ្ជាប់ទៅកាន់ Server បានទេ!');
+                    alert('មិនអាចភ្ជាប់ទៅកាន់ Server បានទេ! ' + (error.message || ''));
                     console.error('Error:', error);
                 } finally {
                     submitBtn.disabled = false;
