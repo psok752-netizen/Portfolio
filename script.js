@@ -302,7 +302,6 @@ tailwind.config = {
             });
 
             // Contact Form Submission Feedback
-            // Contact Form Submission via PHP (.env)
             const contactForm = document.getElementById('contact-form');
             const feedbackBox = document.getElementById('form-feedback');
 
@@ -323,7 +322,7 @@ tailwind.config = {
                 submitBtn.textContent = 'កំពុងផ្ញើ...';
 
                 try {
-        // ផ្ញើទិន្នន័យទៅកាន់ឯកសារ PHP របស់យើង
+                    // ផ្ញើទិន្នន័យទៅ Cloudflare Pages Function
                     const response = await fetch('/send_telegram', {
                         method: 'POST',
                         headers: {

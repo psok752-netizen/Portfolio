@@ -21,14 +21,19 @@ export async function onRequestPost(context) {
         const message = data.message || 'គ្មានខ្លឹមសារ';
 
         // ៣. រៀបចំទម្រង់សារ
+        const escapeHtml = (value) => String(value)
+            .replaceAll('&', '&amp;')
+            .replaceAll('<', '&lt;')
+            .replaceAll('>', '&gt;');
+
         const text = `📩 <b>មានសារថ្មីពីគេហទំព័រ Portfolio!</b>\n\n` +
-                     `👤 <b>ឈ្មោះ៖</b> ${name}\n` +
-                     `📞 <b>ទំនាក់ទំនង៖</b> ${contact}\n` +
-                     `📌 <b>ប្រធានបទ៖</b> ${subject}\n` +
-                     `💬 <b>ខ្លឹមសារ៖</b>\n${message}`;
+                     `👤 <b>ឈ្មោះ៖</b> ${escapeHtml(name)}\n` +
+                     `📞 <b>ទំនាក់ទំនង៖</b> ${escapeHtml(contact)}\n` +
+                     `📌 <b>ប្រធានបទ៖</b> ${escapeHtml(subject)}\n` +
+                     `💬 <b>ខ្លឹមសារ៖</b>\n${escapeHtml(message)}`;
 
         // ៤. ផ្ញើទៅកាន់ Telegram API
-        const telegramUrl = `https://telegram.org{BOT_TOKEN}/sendMessage`;
+        const telegramUrl = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
         const response = await fetch(telegramUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
