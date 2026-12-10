@@ -362,6 +362,69 @@ tailwind.config = {
              }
             });
 
+            const projectCards = document.querySelectorAll('.project-card');
+            const projectModal = document.getElementById('project-detail-modal');
+            const closeProjectModalButton = document.getElementById('close-project-detail');
+            const projectDetailIcon = document.getElementById('project-detail-icon');
+            const projectDetailTitle = document.getElementById('project-detail-title');
+            const projectDetailDescription = document.getElementById('project-detail-description');
+            const projectDetailPlatform = document.getElementById('project-detail-platform');
+            const projectDetailTags = document.getElementById('project-detail-tags');
+            const projectDetailLink = document.getElementById('project-detail-link');
+            let activeProjectCard = null;
+
+            projectCards.forEach((card) => {
+                card.addEventListener('click', () => {
+                    activeProjectCard = card;
+                    projectDetailTitle.textContent = card.dataset.projectTitle;
+                    projectDetailDescription.textContent = card.dataset.projectDescription;
+                    projectDetailPlatform.textContent = card.dataset.projectPlatform;
+                    projectDetailLink.href = card.dataset.projectUrl;
+
+                    const colorClasses = card.dataset.projectColor === 'red'
+                        ? 'bg-red-500/10 border-red-400/20 text-red-400'
+                        : 'bg-sky-400/10 border-sky-300/20 text-sky-300';
+                    projectDetailIcon.className = `flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border text-3xl ${colorClasses}`;
+                    const icon = document.createElement('i');
+                    icon.className = card.dataset.projectIcon;
+                    icon.setAttribute('aria-hidden', 'true');
+                    projectDetailIcon.replaceChildren(icon);
+
+                    projectDetailTags.replaceChildren();
+                    card.dataset.projectTags.split('|').forEach((tag) => {
+                        const tagElement = document.createElement('span');
+                        tagElement.className = 'rounded-lg bg-navy-950 px-3 py-1.5 text-xs text-slate-300';
+                        tagElement.textContent = tag;
+                        projectDetailTags.appendChild(tagElement);
+                    });
+
+                    projectModal.showModal();
+                    closeProjectModalButton.focus();
+                });
+            });
+
+            closeProjectModalButton.addEventListener('click', () => {
+                projectModal.close();
+            });
+
+            projectModal.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') {
+                    projectModal.close();
+                }
+            });
+
+            projectModal.addEventListener('click', (event) => {
+                if (event.target === projectModal || event.target === projectModal.firstElementChild) {
+                    projectModal.close();
+                }
+            });
+
+            projectModal.addEventListener('close', () => {
+                if (activeProjectCard) {
+                    activeProjectCard.focus();
+                }
+            });
+
 
             // Active Navigation Highlight on Scroll
             const sections = document.querySelectorAll('section[id]');

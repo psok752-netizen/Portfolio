@@ -107,7 +107,7 @@
                         <div id="target-school-logo" class="w-14 h-14 sm:w-20 sm:h-20 rounded-full opacity-0 transition-opacity duration-300 flex-shrink-0">
                             <img src="pic/Logo_ITC.png" alt="ITC Logo" class="w-full h-full object-contain">
                         </div>
-                        <div class="hidden lg:block text-left">
+                        <div class="hidden md:block text-left">
                             <p class="text-xs font-bold text-gold-400">វិទ្យាស្ថានបច្ចេកវិទ្យាកម្ពុជា</p>
                             <p class="text-[11px] text-slate-400">Institute of Technology Cambodia</p>
                         </div>
@@ -122,20 +122,13 @@
                     <h3 id="motto-line-2" class="opacity-0 font-moul-title text-white text-[11px] sm:text-base md:text-lg lg:text-xl mt-0.5 sm:mt-1 tracking-wide">
                         ជាតិ សាសនា ព្រះមហាក្សត្រ
                     </h3>
-                    <!-- Khmer Kbach Decorative Divider -->
-                    <div id="motto-divider" class="opacity-0 flex items-center justify-center gap-2 mt-1.5 w-32 sm:w-52">
-                        <span class="h-[1.5px] flex-1 bg-gradient-to-r from-transparent to-gold-400"></span>
-                        <i class="fa-solid fa-diamond text-gold-400 text-[8px]"></i>
-                        <i class="fa-solid fa-crown text-gold-400 text-[10px]"></i>
-                        <i class="fa-solid fa-diamond text-gold-400 text-[8px]"></i>
-                        <span class="h-[1.5px] flex-1 bg-gradient-to-l from-transparent to-gold-400"></span>
-                    </div>
+                    <img id="motto-divider" src="pic/Cam.png" alt="Khmer decorative divider" class="opacity-0 mt-1.5 w-32 sm:w-52 h-auto object-contain">
                 </div>
 
                 <!-- Top-Right: Department Logo Target -->
                 <div class="col-span-3 sm:col-span-3 flex flex-col items-end justify-center">
                     <div class="flex items-center gap-2.5">
-                        <div class="hidden lg:block text-right">
+                        <div class="hidden md:block text-right">
                             <p class="text-xs font-bold text-sky-400">ដេប៉ាតឺម៉ង់ទេពកោសល្យព័ត៌មានវិទ្យានិងទំនាក់ទំនង​</p>
                             <p class="text-[11px] text-slate-400">Department of Information and Communication</p>
                         </div>
@@ -169,6 +162,9 @@
                     </a>
                     <a href="#skills" class="nav-link px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-white/10 transition-all whitespace-nowrap">
                         Skills
+                    </a>
+                    <a href="#projects" class="nav-link px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-white/10 transition-all whitespace-nowrap">
+                        Projects
                     </a>
                     <a href="#academy" class="nav-link px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-white/10 transition-all whitespace-nowrap">
                         Academy
@@ -236,10 +232,10 @@
                                     <p class="text-2xl sm:text-3xl font-extrabold text-gold-400">2.50</p>
                                     <p class="text-xs text-slate-400">ពិន្ទុមធ្យម (GPA)</p>
                                 </div>
-                                <div>
+                                <a href="#projects" class="group">
                                     <p class="text-2xl sm:text-3xl font-extrabold text-sky-400">12+</p>
-                                    <p class="text-xs text-slate-400">គម្រោងសិក្សា (Projects)</p>
-                                </div>
+                                    <p class="text-xs text-slate-400 group-hover:text-sky-300 transition-colors">គម្រោង (Projects) <i class="fa-solid fa-arrow-down text-[10px] ml-1"></i></p>
+                                </a>
                                 <div>
                                     <p class="text-2xl sm:text-3xl font-extrabold text-emerald-400">ឆ្នាំទី១</p>
                                     <p class="text-xs text-slate-400">កម្រិតបរិញ្ញាបត្រ</p>
@@ -430,7 +426,94 @@
             </section>
 
             <!-- =============================================================== -->
-            <!-- SECTION 4: ACADEMY (ប្រវត្តិការសិក្សា)                          -->
+            <!-- SECTION 4: PROJECTS (ស្នាដៃ)                                   -->
+            <!-- =============================================================== -->
+            <section id="projects" class="scroll-mt-24">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-gold-400 text-xs sm:text-sm font-bold uppercase tracking-widest">Selected Work</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">ស្នាដៃរបស់ខ្ញុំ (My Projects)</h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-3 leading-relaxed">
+                        បង្ហាញគម្រោង 2 ក្នុងចំណោម 12+ ដែលខ្ញុំបានបង្កើត។ ស្នាដៃបន្ថែមនឹងត្រូវបង្ហាញនៅទីនេះ។
+                    </p>
+                    <div class="w-16 h-1 bg-gradient-to-r from-gold-400 to-sky-400 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <button type="button" class="project-card glass-card rounded-2xl p-5 text-left text-white transition-all duration-300 hover:-translate-y-1 hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+                            aria-haspopup="dialog" data-project-title="Translate-Pro" data-project-description="គេហទំព័របកប្រែ Script ជាភាសាខ្មែរ និងបញ្ចូលសម្លេងជាភាសាខ្មែរដែលនិយាយដោយ AI ដែលខ្ញុំបានបង្កើត និងដាក់ឱ្យប្រើប្រាស់ដោយ Free នៅលើ Hugging Face Spaces។ អ្នកគ្រាន់តែទម្លាក់ Video ជាភាសាអង់គ្លេស ឬភាសាផ្សេងៗចូល ហើយចុចតែម្ដងឬតាមជំហាននោះនឹងបកប្រែជា Script ភាសាខ្មែរ និងបញ្ចូលសម្លេងនិយាយខ្មែរដោយ AI"
+                            data-project-platform="Hugging Face Spaces" data-project-tags="Web App|Translation"
+                            data-project-url="https://huggingface.co/spaces/phalkh/Translate-Pro" data-project-icon="fa-solid fa-language" data-project-color="sky">
+                        <span class="flex items-start gap-4">
+                            <span class="w-12 h-12 shrink-0 rounded-xl bg-sky-400/10 border border-sky-300/20 flex items-center justify-center text-sky-300 text-2xl">
+                                <i class="fa-solid fa-language" aria-hidden="true"></i>
+                            </span>
+                            <span class="min-w-0">
+                                <span class="block font-bold text-base sm:text-lg">Translate-Pro</span>
+                                <span class="block mt-1 text-sm leading-relaxed text-slate-400">គេហទំព័របកប្រែ • Hugging Face</span>
+                            </span>
+                            <i class="fa-solid fa-arrow-up-right-from-square ml-auto mt-1 text-xs text-slate-500" aria-hidden="true"></i>
+                        </span>
+                    </button>
+
+                    <button type="button" class="project-card glass-card rounded-2xl p-5 text-left text-white transition-all duration-300 hover:-translate-y-1 hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+                            aria-haspopup="dialog" data-project-title="YouTube Bot" data-project-description="Bot សម្រាប់បង្កើន Views លើការបង្ហោះវីដេអូនៅលើ YouTube វាអាចមានប្រសិទ្ធភាព 50/50 ហើយបានដាក់អោយប្រើប្រាស់លើ Render ដោយឥតគិតថ្លៃ អ្នកគ្រាន់តែpast link របស់អ្នក​ ហើយចុច Start នោះ Bot នឹងដំណើរការ។"
+                            data-project-platform="Deployed on Render" data-project-tags="Bot|YouTube|Render"
+                            data-project-url="https://youtube-bot-4eyz.onrender.com/" data-project-icon="fa-brands fa-youtube" data-project-color="red">
+                        <span class="flex items-start gap-4">
+                            <span class="w-12 h-12 shrink-0 rounded-xl bg-red-500/10 border border-red-400/20 flex items-center justify-center text-red-400 text-2xl">
+                                <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+                            </span>
+                            <span class="min-w-0">
+                                <span class="block font-bold text-base sm:text-lg">YouTube Bot</span>
+                                <span class="block mt-1 text-sm leading-relaxed text-slate-400">Bot សម្រាប់បង្កើន Views </span>
+                            </span>
+                            <i class="fa-solid fa-arrow-up-right-from-square ml-auto mt-1 text-xs text-slate-500" aria-hidden="true"></i>
+                        </span>
+                    </button>
+                </div>
+            </section>
+
+            <dialog id="project-detail-modal" aria-labelledby="project-detail-title"
+                    class="project-detail-modal fixed inset-0 m-0 h-full max-h-none w-full max-w-none border-0 bg-transparent p-0 text-white backdrop:bg-navy-950/95 backdrop:backdrop-blur-xl">
+                <div class="min-h-full bg-royal-mesh px-4 py-5 sm:px-8 sm:py-8">
+                    <div class="mx-auto flex min-h-[calc(100vh-2.5rem)] max-w-5xl flex-col sm:min-h-[calc(100vh-4rem)]">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                            <span class="inline-flex items-center gap-2 text-sm text-slate-300">
+                                <i class="fa-solid fa-layer-group text-gold-400" aria-hidden="true"></i>
+                                <span>My Projects</span>
+                            </span>
+                            <button id="close-project-detail" type="button" aria-label="បិទព័ត៌មានគម្រោង"
+                                    class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400">
+                                <i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="flex flex-grow items-center justify-center py-10 sm:py-14">
+                            <article class="w-full max-w-3xl rounded-3xl border border-white/10 bg-navy-900/80 p-6 shadow-2xl sm:p-10">
+                                <div class="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+                                    <div id="project-detail-icon" class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-3xl"></div>
+                                    <div>
+                                        <p id="project-detail-platform" class="text-xs font-semibold uppercase tracking-widest text-sky-300"></p>
+                                        <h2 id="project-detail-title" class="mt-2 text-2xl font-bold text-white sm:text-4xl"></h2>
+                                    </div>
+                                </div>
+                                <p id="project-detail-description" class="mt-8 text-base leading-relaxed text-slate-300 sm:text-lg"></p>
+                                <div>
+                                    <h3 class="mt-8 text-sm font-semibold text-slate-400">ប្រភេទគម្រោង</h3>
+                                    <div id="project-detail-tags" class="mt-3 flex flex-wrap gap-2"></div>
+                                </div>
+                                <a id="project-detail-link" href="#" target="_blank" rel="noopener noreferrer"
+                                   class="mt-10 inline-flex items-center gap-2 rounded-xl bg-gold-500 px-6 py-3.5 text-sm font-bold text-navy-950 shadow-lg transition hover:bg-gold-400">
+                                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                    <span>បើកគម្រោង</span>
+                                </a>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </dialog>
+
+            <!-- =============================================================== -->
+            <!-- SECTION 5: ACADEMY (ប្រវត្តិការសិក្សា)                          -->
             <!-- =============================================================== -->
             <section id="academy" class="scroll-mt-24">
                 <div class="text-center max-w-2xl mx-auto mb-10">
@@ -484,7 +567,7 @@
             </section>
 
             <!-- =============================================================== -->
-            <!-- SECTION 5: RESULTS (លទ្ធផលសិក្សា)                              -->
+            <!-- SECTION 6: RESULTS (លទ្ធផលសិក្សា)                              -->
             <!-- =============================================================== -->
             <section id="results" class="scroll-mt-24">
                 <div class="text-center max-w-2xl mx-auto mb-8">
@@ -545,7 +628,7 @@
             </section>
 
             <!-- =============================================================== -->
-            <!-- SECTION 6: CONTACT (ទំនាក់ទំនង)                                 -->
+            <!-- SECTION 7: CONTACT (ទំនាក់ទំនង)                                 -->
             <!-- =============================================================== -->
             <section id="contact" class="scroll-mt-24 pb-8">
                 <div class="text-center max-w-2xl mx-auto mb-10">

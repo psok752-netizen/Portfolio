@@ -122,6 +122,58 @@
             border-color: rgba(234, 179, 8, 0.35);
         }
 
+        @property --rainbow-angle {
+            syntax: "<angle>";
+            inherits: false;
+            initial-value: 0deg;
+        }
+
+        @keyframes rotate-rainbow-border {
+            to {
+                --rainbow-angle: 360deg;
+            }
+        }
+
+        :is(.glass-card, [class*="border"][class*="rounded"]) {
+            isolation: isolate;
+        }
+
+        :is(.glass-card, [class*="border"][class*="rounded"]):not(.absolute):not(.fixed):not(.sticky) {
+            position: relative;
+        }
+
+        :is(.glass-card, [class*="border"][class*="rounded"])::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border: inherit;
+            border-color: transparent;
+            border-radius: inherit;
+            background: conic-gradient(
+                from var(--rainbow-angle),
+                #ff0000 0%,
+                #ff7f00 14.285%,
+                #ffff00 28.57%,
+                #00ff00 42.855%,
+                #0000ff 57.14%,
+                #4b0082 71.425%,
+                #9400d3 85.71%,
+                #ff0000 100%
+            );
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            pointer-events: none;
+            animation: rotate-rainbow-border 8s linear infinite;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            :is(.glass-card, [class*="border"][class*="rounded"])::before {
+                animation: none;
+            }
+        }
+
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
